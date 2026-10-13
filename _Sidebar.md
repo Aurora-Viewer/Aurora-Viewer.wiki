@@ -1,0 +1,24 @@
+- [Home](Home)
+
+**For testers**
+
+- [Reporting bugs](Reporting-bugs)
+- [Updates](Updates)
+- [Asset imports](Asset-imports)
+
+**Contributing**
+
+- [Guide for humans](Guide-for-humans)
+- [Test options and profiling](Test-options)
+- [Translating the viewer](Translating)
+- [Branding and interface](Branding)
+
+**Technical**
+
+- [Architecture](Architecture)
+- [Licences and notices](Licences)
+
+**In the repository**
+
+- [Task tracking](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md)
+- [Rules for AI agents](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/AGENTS.md)

@@ -1,0 +1,106 @@
+> This page is generated from [docs/UPDATES.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/UPDATES.md). To change it, edit that file in the repository: edits made here are replaced.
+
+# Windows package updates
+
+The viewer queries the public releases in the background and shows the login
+screen immediately. Its button stays disabled during the initial check
+(eight seconds at most), then if the update is required. The reason is
+shown under the button and also applies to Enter and to accepting the terms.
+Only stable SemVer tags are considered; drafts, pre-releases and `assets-1`
+are ignored. The Git metadata after a tag does not change its SemVer
+priority. Without a network, the automatic check logs the failure without a
+window and releases this login check. Development builds and the demo do
+not check the releases. The manual check shows its result and bypasses the
+skipped tag.
+
+The dialog stays sharp in front of a background blurred on the GPU, without
+a grey veil. A required offer shows only Quit and Update; neither Esc nor a
+click outside can close it. The login button stays disabled as long as this
+update is required.
+
+The modes take up the choices of Firestorm's `UpdaterServiceSetting`:
+required only, ask, download automatically. Aurora chooses "Ask before
+downloading" by default, to meet the request for an offer at launch;
+Firestorm chooses 0. The automatic mode prepares the files and waits for
+the user's agreement before quitting and restarting their session.
+
+## Package and release policy
+
+The Release workflow publishes together:
+
+- `Aurora-Viewer-vX.Y.Z-windows-x64.zip`, with a single root folder of that name;
+- its `.zip.sha256` file, in the format `hash  zip-name`;
+- `aurora-update-policy.json`: `schema: 1`, `version: X.Y.Z`,
+  `minimum_supported_version`, `cache_invalidation_before` and
+  `settings_reset_before`: `null` or a stable SemVer version ≤ X.Y.Z.
+
+`scripts/package.ps1` adds `aurora-install.json` (`schema: 1`, version read
+by `--version`). The exe, the assets and the licence are mandatory in the
+package. The default thresholds come from `update-policy.json` at the root.
+`null` makes every update optional. Below a minimum version, the update is
+required: neither "Skip this version" nor Later, login blocked until the
+update. The preferences and the skipped tag do not remove this check.
+Changing this policy is a release decision reviewed in a PR; it takes
+effect at the next release.
+
+In **aurora-tools.cmd → Manage releases → Create a release**, the Cache and
+Settings choices come before the confirmation. Keeping the cache and the
+settings is the usual choice; `Settings::sanitized` applies the migrations
+coded in the viewer. Forcing an action records the release version as the
+threshold: every earlier installation will have to apply it. The previous
+thresholds are taken over from the last annotated stable tag, including for
+a user who skips releases. They no longer apply once this version is
+installed.
+The tag contains an `Aurora-Update-Policy: {…}` line; the workflow validates
+it with `scripts/write-update-policy.ps1` before publishing the policy file.
+A tag created by hand without this line uses the thresholds of the versioned
+file. To also keep the choices made earlier in the tools, use an annotated
+tag with this line (or copy the thresholds into the versioned file).
+The interface announces separately what happens to the cache and to the
+settings, both before the download and before "Install and restart Aurora".
+
+Old releases without a hash or a manifest go through their page for a manual
+installation. Platforms other than Windows remain out of scope. The current
+ZIP is kept: Velopack was studied, but its chain of packages and installers
+is not that of the Aurora releases.
+
+## Replacement and rollback
+
+Download, hash and extraction run in the background. Extraction refuses
+path traversals, links, Windows duplicates, reserved files and archives
+exceeding the size limits. The staging is done next to the installation, on
+the same volume. The installation refuses repositories, build trees, folder
+links and folders containing files foreign to the package.
+
+After the agreement to restart, a copy of the viewer acts as a helper
+outside the installed folder. It waits for the end of the parent with a
+Windows handle, takes a lock, backs up the old folder and puts the new one
+in place. The arguments are kept. The new instance signals a presented
+frame; the backup is then deleted. If it exits or shows nothing for
+90 seconds, the old version is restored and restarted with a message. The
+errors offer the release page.
+
+Settings, layout, accounts and cache are outside the replaced folder. If the
+policy requires it, the helper moves the cache and/or `settings.json` to a
+sibling backup `*.aurora-before-update-<UUID>`, after the parent has closed.
+This also works if the profile and the installation are on different disks.
+The new viewer recreates its cache and its default settings; the other files
+of the profile are kept. If the first start fails, the newly created data
+is removed and the backups are restored. On success, these backups are
+deleted; a clean-up error keeps them for recovery and does not trigger a
+rollback. A sudden interruption of the PC can prevent the automatic
+rollback; `.aurora-update-<UUID>/backup`, next to the installation, keeps
+the old version. Do not delete it before having restored the installed
+folder. Failed transactions are kept for diagnosis; the new instance cleans
+up the successful transactions after the helper has finished.
+
+## Validation
+
+`cargo test -p aurora-updater`: loopback HTTP server and throwaway packages
+for SemVer, required update, tampered hash, incomplete transfer,
+cancellation, dangerous ZIP, lock, backup and rollback of the package and of
+the data. `scripts/test-update-policy.ps1` checks the release choices, their
+carry-over into an annotated tag and the refusal of an invalid threshold,
+without touching the current repository. The visual demo downloads nothing
+(`AURORA_DEMO_UPDATE`). The human test with two real executables is
+described in [TESTING.md](Test-options#interface).
