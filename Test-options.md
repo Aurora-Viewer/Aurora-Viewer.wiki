@@ -184,6 +184,13 @@ PNG, caption "…", location true)` and the window "Posted to your profile".
 at 3.3 m, the own avatar), `full-dof` the full-frame view with the aperture
 in its strip: the view, the preview and the photos are blurred, while
 Preferences › Graphics › Depth of field stays off.
+`quality` opens the window with its "Photo quality" on: the log gives
+`photo quality: on (draw distance 512 m, shadows 4, LOD 4, MSAA 8x)` and the saved
+settings keep the user's own values (`draw_distance` unchanged in
+`settings.json` after the run); a photo taken then logs
+`photo quality: details loaded in … ms` and is drawn at twice its size
+(`photo: reduced to …`); `save-quality:<W>x<H>…` takes such a photo like
+`save`.
 `classic` shows Firestorm's floater instead of the panel for this run
 (Preferences › Aurora › Photo window, not saved): a floating window in the
 middle, Refresh and the controls on the left, the preview on the right.
@@ -2070,6 +2077,15 @@ Human grid validation: remember MFA for account A and B, restart the viewer, the
   `group invite: 2 resident(s) invited` and says the member was left out;
   the role list follows our abilities (an officer: everyone and the
   officers' own roles; an owner: every role, the owners' asking to confirm).
+  With `officer:members` or `owner:members`, the Members tab manages:
+  tick members (Ctrl+click adds), Eject and Ban follow Firestorm's rules
+  (an officer ejects a member in no role but "everyone", an owner anyone
+  but another owner, never ourselves) and ask to confirm, the log says
+  `demo group: N member(s) ejected` / `ban action`; the roles card ticks
+  the roles we may give or take (a tick waits for Save, adding owners asks
+  to confirm, `demo group: N role change(s)`); "What they can do" lists
+  the abilities of the chosen by set; the download icon exports the list
+  to a CSV file.
   `:notices` opens the Notices tab with the two latest notices unread
   (the tab's count): the first one is read at once (GroupNoticeRequest,
   answered by an IM_GROUP_NOTICE_REQUESTED instant message), its
