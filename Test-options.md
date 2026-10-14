@@ -1349,6 +1349,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_WINDOWS=<mode>` | Collapse, move and restore of the inventory title bar |
 | `AURORA_DEMO_MINIMIZED=<mode>` | Minimized Conversations: short bar, unread outline, expanded by its toolbar button |
 | `AURORA_DEMO_SNAP=<mode>` | Window snapping: guide, snap, grouped move, resize |
+| `AURORA_DEMO_RESIZE=<mode>[,<window>]` | Resize marks of a window: corner or edge hovered, corner dragged |
 | `AURORA_DEMO_EXIT=<mode>` | Exit modal and offline choices |
 | `AURORA_DEMO_UI=<tab>` | Opens People (tab), the inventory and the chat |
 | `AURORA_DEMO_RADAR=1`, `tp`, `friends`, `groups` or `profile` | People window: radar, radar after a teleport, Friends tab, Groups tab, a group's profile |
@@ -1398,7 +1399,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_REZ=<mode>` | Rez by drag and drop from the inventory |
 | `AURORA_DEMO_LAND=<tab>[:role][:classic]` | "About Land" on a page or a tab, as owner, officer, member or visitor |
 | `AURORA_DEMO_LAND_PRIMS=<used>[,<step>]` | Objects of the demo parcel, which increase with each answer |
-| `AURORA_DEMO_GROUP_PROFILE=<scenario>[:members\|:invite\|:notices\|:compose\|:admin\|:land]` | Group profile window, as a member, officer, owner or guest |
+| `AURORA_DEMO_GROUP_PROFILE=<scenario>[:members\|:invite\|:notices\|:compose\|:admin\|:land\|:experiences]` | Group profile window, as a member, officer, owner or guest |
 | `AURORA_DEMO_PLACE=<place>` | "Places" on a place profile |
 | `AURORA_DEMO_PLACES=<tab>` | "Places" on a tab |
 | `AURORA_DEMO_LANDMARK=<mode>` | "Create landmark" window, or the lit landmark star |
@@ -1594,6 +1595,18 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
   bottom edge of Conversations to 4 px from the bottom line of People: the
   edge snaps to it under the pointer, with its guide line. Take screenshots at
   `800,960,1060,1160` with `AURORA_FPS_LIMIT=60`.
+- **`AURORA_DEMO_RESIZE=corner|edge|drag[,<window>]`**: from frame 600,
+  the pointer rests 6 points inside the bottom-right corner of a real
+  window (`corner`), 1 point inside its right edge, halfway down
+  (`edge`), or presses that corner and holds it 40 × 30 further out until
+  frame 1000 (`drag`). The window is Conversations by default, or the id
+  of another open floater (`about_land_aurora` with `AURORA_DEMO_LAND=manage`)
+  or `minimap`. At rest the corner carries a short arc of the frame in
+  `muted_dim`; hovered or dragged, the arc grows and turns `violet_light`
+  and the outline of the edges that move lights up in `violet_light`
+  (the bottom and right ones for the corner, the right one alone for the
+  edge), with the system resize cursor. Capture with
+  `AURORA_FPS_LIMIT=60` at frame 780.
 - **`AURORA_DEMO_NOTIF=1`**: the "Aurora lantern" offer is from a
   resident: the object is already in the inventory (Objects folder) when
   the offer arrives. "Keep", or closing the offer in the list, leaves it
@@ -2126,7 +2139,7 @@ Human grid validation: remember MFA for account A and B, restart the viewer, the
   each answer of the demo simulator counts that many more: the
   gauge advances on its own at each refresh of the parcel
   (every 15 s with the window open, 1 s after an object is rezzed or removed).
-- **`AURORA_DEMO_GROUP_PROFILE=1|member|officer|owner|guest[:members|:invite|:notices|:compose|:admin|:land]`**:
+- **`AURORA_DEMO_GROUP_PROFILE=1|member|officer|owner|guest[:members|:invite|:notices|:compose|:admin|:land|:experiences]`**:
   the group profile, as after a click on the group or the owner in "About
   Land". A simulated group server (`demo_group.rs`) answers the members
   (1,248, five of them online), roles, role pairs, titles and notices of
@@ -2178,13 +2191,17 @@ Human grid validation: remember MFA for account A and B, restart the viewer, the
   (balance, credits, debits, total, next stipend day), the details and
   the sales of this week and of the eight weeks before (the arrows; the
   sales arrive in two packets, both shown; nothing after six weeks).
+  `:experiences` opens the Experiences tab (its count, 1, shows on the tab
+  as soon as the window opens): "Sandbox doors", General, owned by the
+  group, land-scope; "Profile ›" opens the experience profile, whose
+  Allow / Forget / Block log `demo group: experience permission …`.
   Check the header against the mockup (banner,
   insignia, badges, tabs), the switches of "Me in this group" (the active
   group follows in the top bar, the title in the Title shown list), the
   filter, the pills and the column sorts of Members, "Leave" (confirmed,
   then the guest's view) and, in Preferences › Aurora › Profiles, the
-  classic window with its "Members and roles", "Notices" and "Land and
-  L$" sections.
+  classic window with its "Members and roles", "Notices", "Land and L$"
+  and "Experiences" sections.
 - **`AURORA_DEMO_PLACE=1|lagoon|nordheim|grove|flaw|unknown|landmark|history`**:
   "Places" on a place profile, as after a click on a place link.
   `1`: the home of Violet Wolf on Aurora Demo (the parcel of "About
