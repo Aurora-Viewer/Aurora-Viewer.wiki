@@ -655,6 +655,7 @@ when unfocused") is ignored during a screenshot.
 | Variable | Effect |
 |---|---|
 | `AURORA_DEMO_ACTIONS=<mode>` | Cursors, object clicks, buying and paying |
+| `AURORA_DEMO_HOVER_TIPS=<form>[:all][:noland]` | World tooltips over objects, avatars and land |
 | `AURORA_DEMO_WORLD_CLICKS=<mode>` | Camera transparency, name-plate clicks, scripted attachments and the left button's script clicks |
 | `AURORA_DEMO_DIALOG=<mode>` | llDialog menu |
 | `AURORA_DEMO_BUILD="<script>"` | Script of the build tools |
@@ -974,6 +975,19 @@ New `llOwnerSay` messages open Script debug if their routing is enabled; the
 errors of owned objects also appear there, after filtering of the bridge and
 of blocked objects. The window allows seeing all the objects or a single one
 and clearing the displayed messages.
+
+**`AURORA_DEMO_HOVER_TIPS=bubble|card|readout|legacy[:all][:noland]`** — the
+world tooltips on for the session in that form (the Legacy Viewer's text
+with `legacy`), the saved settings untouched; on land unless `noland`, on
+every object with `all`. The simulator answers the parcel under the pointer
+(the plaza, the 128 m square in the middle, or the garden for sale around
+it) and the objects' properties. Rest the cursor with `AURORA_DEMO_HOVER="x,y"`
+and add `AURORA_DEMO_ACTIONS=1` for cubes that can be bought, paid and
+touched; capture with `AURORA_FPS_LIMIT=60` near frame 780. Each new tip is
+logged (`demo hover tip:` with its title, owner, sale, lines, flags and
+buttons). In the default demo view, `550,500` is the Pay cube, `752,420`
+Orion, and with `AURORA_DEMO_POS=40,126` the ground at `800,600` is the
+garden.
 
 **`AURORA_DEMO_ACTIONS`** — cursors and object clicks like Firestorm
 (same rules; cursors drawn from the Tabler icons).
@@ -2600,6 +2614,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_KEYWORDS=1\|prefs` | Keyword alerts on for the run: nearby chat, IM, group chat and object lines holding a keyword, coloured and with their sound; or the preferences' settings, the lines sent again and again |
 | `AURORA_DEMO_NOTIFS=1\|dnd\|list\|history\|legacy\|legacy-history` | Notification center: cards unrolling from the bell, burst, paused bell, list and history, Firestorm toasts |
 | `AURORA_DEMO_PRESENCE=<place>` | Friends' online / offline toasts at one of their six places, waiting under the bell's cards and list |
+| `AURORA_DEMO_FRIEND_PROMPT=1\|later` | Friendship offers in the middle of the screen (#465), one waiting behind the other |
 | `AURORA_DEMO_OBJECT_IM=off\|region\|parcel\|strict` | Objects' messages from near and far, with the filter of Preferences › Privacy set for this run |
 | `AURORA_DEMO_COLLISIONS=1\|chat` | Residents bump, push and hit the agent; the "Bumps, pushes & hits" window opens on the list |
 | `AURORA_DEMO_RESTART=<seconds>[:manager][:fast][:still][:min][:lm]…` | The demo region announces its restart: the alert card, its steps, pill, bell card, Firestorm's box |
@@ -3069,6 +3084,16 @@ failure. Grid validation and any paid upload are performed by the human.
   `AURORA_WINDOW_SIZE`; capture with `AURORA_FPS_LIMIT=60` at
   `790,1100,1390,1560,1610,2000`. A very low window (`1280,360`) shows only
   the newest toasts that fit.
+- **`AURORA_DEMO_FRIEND_PROMPT=1|later`**: the friendship offer in the
+  middle of the screen (#465), turned on for this run only (Preferences ›
+  Chat › Toasts is not changed). Nova offers friendship with a message at
+  frame 700, Tess without one at 760: Nova's card arrives (it rises, the
+  picture pops in, rings pulse, hearts rise for four seconds) and says one
+  more offer is waiting; neither offer gets a toast, both wait under the
+  bell. With `later`, Nova's offer is put off at 900 and Tess's card
+  arrives. Capture with `AURORA_FPS_LIMIT=60` at 800 (and 960 with
+  `later`), in `--language en` and `fr`; Preferences › Interface › "Reduce
+  animations" leaves the card still.
 - **`AURORA_DEMO_COLLISIONS=1|chat`**: MeanCollisionAlert as the simulator
   sends it (`world/collisions.rs`), at 60 frames a second: the "Bumps,
   pushes & hits" window opens at frame 600, a resident bumps the agent at
