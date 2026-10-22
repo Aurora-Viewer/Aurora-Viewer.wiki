@@ -3,6 +3,7 @@
 **For testers**
 
 - [Reporting bugs](Reporting-bugs)
+- [Installing on Linux](Installing-on-Linux)
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
 - [Dev Toolbox](Dev-Toolbox)

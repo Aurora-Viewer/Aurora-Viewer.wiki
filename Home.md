@@ -10,6 +10,7 @@
 A Vulkan renderer, a clean interface, and the Second Life you already know.
 
 [![Download](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download.svg)](https://github.com/Aurora-Viewer/Aurora-Viewer/releases/latest)&nbsp;
+[![Download for Linux](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download-linux.svg)](Installing-on-Linux)&nbsp;
 [![Discord](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-discord.svg)](https://discord.gg/TK4nbMGmKt)&nbsp;
 [![Website](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-website.svg)](https://auroraviewer.com)
 
@@ -17,7 +18,7 @@ A Vulkan renderer, a clean interface, and the Second Life you already know.
 [![Release](https://img.shields.io/github/v/release/Aurora-Viewer/Aurora-Viewer?include_prereleases&color=8B5CF6)](https://github.com/Aurora-Viewer/Aurora-Viewer/releases)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-4F46E5)](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-5EEAD4?logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Platform](https://img.shields.io/badge/platform-Windows-070B1F)](#build)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-070B1F)](#build)
 
 [Why Aurora](#why-aurora) · [Performance](#performance) · [Features](#what-works-today) · [Roadmap](#roadmap) · [Using Aurora](#using-aurora) · [Build](#build) · [Contributing](#contributing)
 
@@ -244,7 +245,9 @@ are planned or in progress: they are not in the viewer yet.
 ### Open
 
 - **Free software (GPLv3)**, written from scratch: it is not a fork.
-- <img src="https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/pill-soon.svg" alt="Soon" height="18" align="absmiddle"> **Linux and macOS builds**: the code is portable, the builds remain to be
+- **Windows and Linux**: every release has a Linux build too
+  ([install guide](Installing-on-Linux)).
+- <img src="https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/pill-soon.svg" alt="Soon" height="18" align="absmiddle"> **macOS build**: the code is portable, the build remains to be
   validated.
 
 ## Performance
@@ -335,7 +338,9 @@ completed work from features awaiting that validation.
 
 - RLVa and the clothing texture / colour editors.
 - Photo filters, depth exports and 360° snapshots.
-- Linux and macOS builds: the code is portable but not validated.
+- A macOS build: the code is portable but not validated.
+- Automatic installation of updates on Linux (the viewer points to the
+  new release instead).
 
 Voice is WebRTC only; Vivox is not supported.
 
@@ -596,7 +601,8 @@ files never leave the machine and are never attached to a bug report.
 ## Build
 
 Requirements: Windows 10/11, [Rust](https://rustup.rs) (stable, selected
-automatically by `rust-toolchain.toml`), a GPU with Vulkan support.
+automatically by `rust-toolchain.toml`), a GPU with Vulkan support. On Linux,
+see [Installing on Linux](Installing-on-Linux#building-from-source).
 
 **Development environment:** create a folder for the project, clone this
 repository into it, then double-click **`aurora-tools.cmd`**:
