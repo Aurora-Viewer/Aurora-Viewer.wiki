@@ -12,7 +12,7 @@ A Vulkan renderer, a clean interface, and the Second Life you already know.
 [![Download](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download.svg)](https://github.com/Aurora-Viewer/Aurora-Viewer/releases/latest)&nbsp;
 [![Download for Linux](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download-linux.svg)](Installing-on-Linux)&nbsp;
 [![Discord](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-discord.svg)](https://discord.gg/TK4nbMGmKt)&nbsp;
-[![Website](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-website.svg)](https://auroraviewer.com)
+[![Website](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-website.svg)](https://aurora-viewer.org)
 
 [![CI](https://github.com/Aurora-Viewer/Aurora-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Aurora-Viewer/Aurora-Viewer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Aurora-Viewer/Aurora-Viewer?include_prereleases&color=8B5CF6)](https://github.com/Aurora-Viewer/Aurora-Viewer/releases)
