@@ -6,6 +6,7 @@
 - [Installing on Linux](Installing-on-Linux)
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
+- [Blender Live Mesh](Blender-Live)
 - [Dev Toolbox](Dev-Toolbox)
 
 **Contributing**
