@@ -7,6 +7,9 @@
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
 - [Blender Live Mesh](Blender-Live)
+- [Motorcycle hand contacts](Hand-contacts)
+- [IK Edit and bone contacts](IK-Edit)
+- [Create native animations](Animation-creation)
 - [Dev Toolbox](Dev-Toolbox)
 
 **Contributing**
