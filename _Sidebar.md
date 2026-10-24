@@ -6,7 +6,7 @@
 - [Installing on Linux](Installing-on-Linux)
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
-- [Blender Live Mesh](Blender-Live)
+- [LiveMesh](Blender-Live)
 - [Motorcycle hand contacts](Hand-contacts)
 - [IK Edit and bone contacts](IK-Edit)
 - [Create native animations](Animation-creation)
