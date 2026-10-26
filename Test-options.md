@@ -3654,7 +3654,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_MAP=1`, `mini` or words among `search:<text>`, `drawer:<tab>`, `landmarks`, `friend`, `legacy`, `coordinates`, `beacon[-click|-offscreen]` | Maps, search, drawer, landmarks, followed friend, side panel layout, coordinate entry and clickable 3D beacon |
 | `AURORA_DEMO_NOTIF=1`, `AURORA_DEMO_STATUSMENU=1` or `invisible`, `AURORA_DEMO_MICMENU=1`, `AURORA_DEMO_NAVEDIT=1` | Notification list, status menu, microphone panel, location field |
 | `AURORA_DEMO_PARCEL_NAME=<text>` | Any parcel name in the place island (odd names, line breaks) |
-| `AURORA_DEMO_BARS=<words>` | Top and bottom bars: islands and dock, Firestorm's bars, place island stretched or not, rights named, talking, wide chat island, the favourites (menu, row, dock), a menu open, the clock, the interface hidden, the chat bar autohidden |
+| `AURORA_DEMO_BARS=<words>` | Top and bottom bars: islands and dock, Firestorm's bars, place island stretched or not, rights named, talking, wide chat island, the favourites (menu, row, dock), a menu open, the clock, the interface hidden, immersive mode, the chat bar autohidden |
 | `AURORA_DEMO_TOASTS=1\|bell\|click\|minimized` | Friend online/offline and IM toasts, unread pill, Conversations button flash, click on an IM card |
 | `AURORA_DEMO_CONV_BUTTON=1\|mute\|still\|menu` | The Conversations button flashing for nearby chat and an IM, nearby chat left out, Reduce motion, its right-click menu |
 | `AURORA_DEMO_ATTENTION=1\|front\|capture` | Taskbar flashes and Windows notifications for messages, mentions and offers arriving in the background |
@@ -3689,7 +3689,7 @@ before (`amis`, `groupes`, `repere`, `historique`…) are still accepted.
 | `AURORA_DEMO_EMOJI_CODES=<text>` | Conversations input holding a text with the keyboard: emoji code suggestions |
 | `AURORA_DEMO_SPELLING=1\|menu\|replace` | Misspelled words underlined in the chat bar and Conversations; their suggestions; auto-replace while typing |
 | `AURORA_DEMO_CONV_EMOJI=1` | Messages of emoji alone in the friend's conversation, drawn large (with `AURORA_DEMO_CONV`) |
-| `AURORA_DEMO_CONV_PREVIEWS=1\|states\|videos\|services\|links\|net` | Picture, GIF and YouTube cards; `links[:gif\|image\|video]` isolates URL actions; `services[:gyazo,…]` shows service pages and social posts; `net` uses real sites |
+| `AURORA_DEMO_CONV_PREVIEWS=1\|states\|videos\|clips\|services\|links\|net` | Picture, GIF and YouTube cards; `clips` shows video files and an animated WebP; `links[:gif\|image\|video]` isolates URL actions; `services[:gyazo,…]` shows service pages and social posts; `net` uses real sites |
 | `AURORA_DEMO_PREVIEW_PLAY=card\|window` | The first video card plays by itself, in its card or in the player window |
 | `AURORA_DEMO_VIDEO_VOLUME=<0-100>` | The level a playing video starts at, as if kept from an earlier one |
 | `AURORA_DEMO_GIFS=1\|klipy\|sent\|menu\|nokey\|net` | Conversations open on the GIF picker of the field, its results made here; `sent` sends the first GIF; `menu` the button's right-click menu; `nokey` no button; `net` the real services |
@@ -4850,7 +4850,14 @@ failure. Grid validation and any paid upload are performed by the human.
   not trusted, then shows it). `services:gyazo,flickr`
   keeps the listed services only (`gyazo`, `flickr`, `imgur`, `lightshot`,
   `reddit`, `bluesky`, `x`, `nextcloud`, `none` for the two links without a
-  card). The Legacy lines (`bubbles:legacy`)
+  card).
+  `clips` (#983): an `.mp4` of an unknown site (the link alone: clips play
+  from trusted sites only), a GIPHY WebP animated like a GIF, a Gyazo video
+  capture (the thumbnail of the saved answer, a video card with the play
+  button, the site as its channel) and our Imgur `.gifv` link (a video card
+  with the film icon, no thumbnail). Playing a clip needs the network and a
+  real file: send a Gyazo video, Imgur `.gifv` or `.mp4` link of a trusted
+  site in a demo conversation. The Legacy lines (`bubbles:legacy`)
   show the same cards, including animated GIFs and consent prompts (#976);
   combine with `AURORA_DEMO_CONV_POPOUT=1` to check independent windows.
   Transcript history and the chat lines at the bottom stay text-only. Capture at frame 900
@@ -5604,7 +5611,14 @@ Human grid validation: remember MFA for account A and B, restart the viewer, the
   Firestorm's question instead), `peek` (hidden, the pointer held at the
   top edge: the top islands back, no hint under them), `peekleft` (hidden,
   the pointer held at the left edge: the left toolbar back, with
-  `AURORA_DEMO_TOOLBAR=side`).
+  `AURORA_DEMO_TOOLBAR=side`), `immersive` (#859: Conversations opened at
+  frame 300, immersive mode at frame 600: the bars and the other windows
+  go, Conversations and the chat lines stay, the avatars' name tags go
+  (the objects' floating texts stay), no edge brings a bar back, no hint;
+  two faint square glass buttons in the top right corner, 8 px from the
+  edges and as high as the islands: the name tags (struck-through label)
+  and the way out), `immersivetags` (the same with the name tags shown:
+  the label violet; nothing saved).
   The chat bar: `autohide` (shown only while it is used, as with
   Preferences › Chat › "Hide the chat bar when not in use", with either
   bars: with the islands the chat island goes and the dock gets its
