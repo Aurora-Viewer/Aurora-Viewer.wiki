@@ -4,6 +4,7 @@
 
 - [Reporting bugs](Reporting-bugs)
 - [Installing on Linux](Installing-on-Linux)
+- [Installing on macOS](Installing-on-macOS)
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
 - [LiveMesh](Blender-Live)
