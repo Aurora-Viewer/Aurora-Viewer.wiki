@@ -11,7 +11,7 @@ A Vulkan renderer, a clean interface, and the Second Life you already know.
 
 [![Download](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download.svg)](https://github.com/Aurora-Viewer/Aurora-Viewer/releases/latest)&nbsp;
 [![Download for Linux](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download-linux.svg)](Installing-on-Linux)&nbsp;
-[![Download for macOS](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download-macos.svg)](Installing-on-macOS)&nbsp;
+[![Download for macOS (experimental)](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-download-macos.svg)](Installing-on-macOS)&nbsp;
 [![Discord](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-discord.svg)](https://discord.gg/TK4nbMGmKt)&nbsp;
 [![Website](https://raw.githubusercontent.com/Aurora-Viewer/Aurora-Viewer/main/docs/readme/button-website.svg)](https://aurora-viewer.org)
 
