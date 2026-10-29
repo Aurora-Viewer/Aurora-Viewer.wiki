@@ -321,7 +321,14 @@ the own avatar's face aimed at
 and the shutter half-pressed at `AURORA_DEMO_SNAPSHOT_FRAME`, `shoot` the
 same then released two frames later (the photo saved to disk; with `timer`
 the log gives `viewfinder: self-timer, 2 s`, then `viewfinder: shutter` two
-seconds after the lock, and the countdown shows at the top). With
+seconds after the lock, and the countdown shows at the top), `group` the
+same focus then, 40 frames later, the other avatars in view within 25 m
+added to it as Shift + clicks would (the log gives `viewfinder demo: <n>
+avatar(s) added to the focus` and `viewfinder: group focus, <n> subject(s),
+lens at <m>`; capture at frame 800 with `AURORA_FPS_LIMIT=60`: a green box
+on every head, the zone from the nearest face to the farthest under the
+first one and on the scale, every face sharp and the background blurred at
+f/1.8). With
 `viewfinder-focus` the log gives `viewfinder: focus asked at <m>` then,
 about 0.36 s later, `viewfinder: locked at <m>`: capture at frame 760 with
 `AURORA_FPS_LIMIT=60` to see the green box on the head, the avatar's name
@@ -7461,6 +7468,7 @@ What the inventory must show with these scenarios:
 | `AURORA_DEMO_STREAM_TITLE=[window\|history\|text][,stop]` | Stream title window with changing titles and their history |
 | `AURORA_DEMO_MEDIA_FILTER=ask`, `first`, `music`, `list`, `worn` or `hud` | Media filter question or list; media on our own worn items |
 | `AURORA_DEMO_SOUND=1`, `hud` or `parcel-open\|parcel-local\|parcel-source` | World/HUD chime or parcel sound isolation; interface and media sounds audible |
+| `AURORA_DEMO_MINIMIZED_MUTE=1\|off` | Force mute when minimized on or off for an offline run |
 | `AURORA_DEMO_SOUND_EXPLORER=1\|all\|blacklist\|blacklist-ignored\|avatar-menu\|avatar-menu-mixed\|avatar-menu-pie` | Sound Explorer, separate blacklist categories, ignored objects or avatar sound-category switches |
 | `AURORA_DEMO_ANIMATION_EXPLORER=1\|blacklist` | Animation explorer with a stand-in preview, or a blacklisted animation |
 | `AURORA_DEMO_WIND=<x>,<y>[,fly]` | Uniform region wind for the wind sound; `fly`: arrive flying |
@@ -7482,6 +7490,15 @@ What the inventory must show with these scenarios:
 | `AURORA_DEMO_PLATE_COMBO=<clicks>` | "Click combo counter" for this run, and that many clicks on the hovered plate |
 
 ### Details
+
+- **`AURORA_DEMO_MINIMIZED_MUTE=1|off`**: overrides the Sound preference
+  for this offline launch. Combine with `AURORA_DEMO_SOUND=1` for the
+  looping world chime, or with local parcel/prim media or a chat video.
+  With `1`, minimize the native window: all playback and microphone
+  transmission must stop until restoration. Switching to another app alone
+  must leave playback audible. `off` keeps playback audible while minimized.
+  Restoration must preserve the saved channel volumes, mutes and microphone
+  toggle. Debug logging reports `audio: minimized mute true/false`.
 
 - **`AURORA_DEMO_VOICE`**: `speaking` animates the outline of our own name
   tag and of the other avatar's with realistic synthetic levels (0.35 to
