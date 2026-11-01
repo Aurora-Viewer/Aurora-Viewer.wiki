@@ -163,3 +163,11 @@ Rust from [rustup.rs](https://rustup.rs).
 
 See [Reporting bugs](Reporting-bugs), and say that you are on Linux, with
 your distribution and graphics card.
+
+## Experimental VR scene viewing
+
+See the cross-platform [VR setup and limitations](VR) guide. Linux uses the
+native Vulkan/OpenXR path; start WiVRn and connect the headset before launching
+Aurora. Quest 3 / WiVRn 26.9 / RTX 3090 is the human-validated configuration.
+The guide covers toolbar entry, Esc restoration, recording, dependencies and
+viewing-only limitations, plus Windows and experimental macOS setup.
