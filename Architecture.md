@@ -620,6 +620,10 @@ Shift+Enter whispers only in nearby chat; other conversations consume it
 before completion/editing/sending, preserving the draft and focus.
 The editor grows to four visible rows, then scrolls. Its measured bounded height
 reserves space in the transcript or bar without growing the containing window.
+`ui/chat/channel.rs` shares the nearby-chat channel selector across all
+conversation layouts and both local chat bars. Its channel (`ChatUi::chat_channel`)
+stays outside the draft, like the Legacy spinner; `channel::resolve` applies it
+when the text, OOC-wrapped first, has no `/n`.
 
 The night sky (`aurora-render/src/stars.rs`, `sky_stars` in `shaders/env.wgsl`)
 draws the 8,795 naked-eye stars of `assets/stars/stars.bin` (Tycho-2,
@@ -1384,6 +1388,28 @@ import preview. `poser/storage.rs` returns the successful save path to the UI;
 the refreshed library selects that entry and reports its full path, and native
 file pickers start in the account-local poses directory (#3169). Poser does not
 start IK-project autosaves or object imports.
+The poser's part under Ctrl is drawn and picked from the subject's meshes:
+`poser/world_hints.rs` turns the part into a 256-bit palette joint mask
+(collision volumes, attachment points and the inner spine follow their bone;
+the face takes the head, a hand its wrist) that the frame uniform carries
+(`FrameParams::part_joints`); `scene/mod.rs` lists the subject's skinned faces
+(`part_faces`, visited with the GPU lists too); `vs_part_mask` grades each
+vertex's weight share on those joints into a two-channel mask drawn with the
+scene's depth test, composited by `selection::Overlay::new_part` (a fading
+tint on the subject, a halo on the outer outline only). While Ctrl hovers the
+subject, `aurora-render/src/part_pick.rs` reads the visible part under the
+cursor a frame or two later (`FramePacket` request, `FrameResult::part_pick`,
+`Renderer::take_part_pick`). `FrameParams::part_classes` packs four bits per
+palette joint; `vs_part_pick` sums each part's weights at the vertex and the
+fragment chooses among their interpolated shares, independently of triangle
+index order. The poser offers the nearest projected bone within that part;
+the bones decide until a pick arrives or for an animesh. Both part passes
+honor material sidedness and resolve nearest coverage in a private copy of
+post depth, including unrigged blended accessories, without modifying scene
+depth. FSR's display depth supports that copy too. Readback slots carry
+monotonic sequence numbers so a reused slot cannot deliver an older answer
+over a newer one. `renderer::part_tests` exercises the production shaders
+and shared pipeline states on the GPU; `part_pick` also tests slot reuse.
 `world/poser_consent.rs` owns region-scoped request/accept/refuse/cancel/withdraw
 state, privacy, nonces, timeouts and cooldowns. `app/poser.rs` drives transport
 and the independent target modal/reminder. Bridge 1.34 adds authenticated
