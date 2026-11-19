@@ -1078,65 +1078,39 @@ applies stop, stop-and-revoke and blacklist. Animation entries of
 `world/derender.rs` (AT_ANIMATION) drop the motion from every avatar's
 signals and ask the simulator to stop it on ours.
 
-`world/portals.rs` owns bounded, immutable two-minute portal invitations and
-per-observer crossing gates. Opening our portal needs the right to build
-where it stands (`world/land.rs::agent_can_build`, allowAgentBuild); an
-unknown parcel refuses and is asked for (`app/land_rights.rs`). A traveler's return
-is announced only where they may build; elsewhere, or while that land is
-unknown, it stays theirs alone: shown and crossable, announced to nobody.
-One kept private only because its land was unknown is announced once that
-land is known and open to them, while it lives; a shared return never
-becomes private again. `aurora-net/src/bridge/portal.rs` validates their
-bounded base64/JSON wire format. Bridge 1.37 uses an owner-authenticated,
-region-local relay to the independent query script; late arrivals discover
-existing portals once, with targeted replies and bounded traffic. The bridge
-never teleports anyone. Each recipient checks friendship or their own group
-membership at crossing, then `app/portals.rs` uses the ordinary user location
-teleport boundary, retaining RLVa and simulator destination access checks.
-Near-spawn observers must first leave a 3.5 m clearance; standing inside,
-involuntary motion, position jumps and replayed announcements never trigger.
-After that initial clearance, observer retries use the ordinary 1 m clearance,
-including after a private grant arrived too late for the first crossing.
-Traversal uses the movement controls already filtered by `update_move_input`;
-nearby-chat focus can pass movement arrows and does not independently veto them.
+`world/portals.rs` owns this viewer's own walk-through portals: our portal
+and the returns of our journeys, immutable for their two minutes, each with
+its crossing gate. Nothing is sent to the region or read from it, and no
+bridge is needed: portals were once announced to other Aurora viewers over
+region chat, taken out under Second Life's shared experience policy
+(AGENTS.md, "No data of our own in shared places"). Opening our portal needs
+the right to build where it stands (`world/land.rs::agent_can_build`,
+allowAgentBuild); an unknown parcel refuses and is asked for
+(`app/land_rights.rs`). A return needs no land right: nothing is placed in
+the world. Crossing is a voluntary plane crossing after a 1 m clearance:
+standing inside, involuntary motion, position jumps and the arrival of a
+teleport never trigger. Traversal uses the movement controls already
+filtered by `update_move_input`; nearby-chat focus can pass movement arrows
+and does not independently veto them. `app/portals.rs` then uses the
+ordinary user location teleport boundary, retaining RLVa and simulator
+destination access checks.
 `scene/portals.rs` shares one GPU quad with an analytic Aurora surface,
 depth-tested and sorted with world transparency/glow. Theme violet, indigo,
 teal and navy drive its flowing depth, fine rim and soft corona; the GPU
 animation clock runs it, with a static reduced-motion variant. No texture or
 particle uploads; unchanged portal records are not rewritten. `ui/portals.rs` provides
-World > Portals and depth-occluded destination/creator/access labels. This is
-an Aurora feature; ordinary teleport behavior follows LLAgent::teleportViaLocation
-and teleportRequest (`indra/newview/llagent.cpp`).
+World > Portals and depth-occluded destination labels with the remaining
+lifetime. This is an Aurora feature; ordinary teleport behavior follows
+LLAgent::teleportViaLocation and teleportRequest (`indra/newview/llagent.cpp`).
 Photo isolation hides portal surfaces and their world labels while preserving
-invitations, clearance guards and the posed body cut; choosing subjects or leaving
-photo mode restores live surfaces without replaying invitations.
-
-Portal wire v2 separates a public `Announcement` from targeted `Details`.
-Restricted announcements contain no destination, landmark asset/title or group
-identity. An observer makes one nonce-bound request with at most one retry;
-the creator checks their own friends or a fresh, complete server member list
-shared through `world/group_data.rs` before sending any details. Unsent grants
-are checked again at the bounded send cadence; unknown/denied requests remain
-silent. Responses cannot use regional broadcast, in both Rust and the bridge.
-Unauthorized labels omit creator names as well as destination/access details.
-Private details remain in session memory, bound to creator, portal and request;
-discovery is redacted and close/expiry/session changes retire pending exchanges.
-Starting a teleport preserves source-region invitations and pending grants until
-the actual region/session change. Traversal is disarmed during the transition;
-the arrival segment cannot trigger a portal. This lets the creator's still-local
-bridge finish authenticating visitors while departure is in progress.
-Locally created portals and personal returns use a 1 m clearance without startup suppression; other observers retain the initial 3.5 m anti-drop guard and 600 ms appearance delay.
-`app/portals.rs::Journey` carries a single, expiring return intent across the ordinary teleport boundary. Only AgentMovementComplete enables publication; failure, logout, expiry and a different arrival region discard it. Portals request arrival facing away from the return aperture four metres behind the avatar, so held forward movement cannot bounce the traveler back. The return derives a paired UUID from the source (reversing twice restores it), preserving the creator and expiry. Each regional entry merges bounded authenticated relay identities, preserving its first geometry and crossing gate; discovery includes locally shared returns. A traveler retains a local return grant. Friends grants require the original creator to be present; a relay never substitutes its own friends. Group relays verify a fresh complete server roster. Restricted announcements remain redacted.
-HTTP-in renewal within the same region preserves invitations and clearance gates.
-The query endpoint is invalidated on region changes or a dead-URL response;
-announcement/close delivery retries the same immutable action at most twice,
-with one- and two-second backoff. Only exhausted failures remove the
-local aperture. Replacement, expiry and region/session changes retire retries.
+the portals, clearance guards and the posed body cut; choosing subjects or
+leaving photo mode restores live surfaces.
+`app/portals.rs::Journey` carries a single, expiring return intent across the ordinary teleport boundary. Only AgentMovementComplete opens the return; failure, logout, expiry and a different arrival region discard it. Portals request arrival facing away from the return aperture four metres behind the avatar, so held forward movement cannot bounce the traveler back. The return derives a paired UUID from the source (reversing twice restores it) and keeps its expiry; within one region, the portal crossed is itself the way back.
 
 `ui/places/drag.rs` shares landmark/history cargo and a floating icon/thumbnail preview
 between all Favorites access modes and both Places layouts. Favorite reordering
 consumes only releases inside its visible list; scene releases reuse the inventory
-portal path. `ui/portals.rs` includes the actual remaining lifetime in world labels.
+portal path.
 History drags snapshot the exact arrival, including visits without a landmark;
 the map resolves their region asynchronously without inventory creation or asset
 requests. Only Favorites rows reserve a reorder grip. Landmarks and History retain
@@ -1148,11 +1122,11 @@ changes; a missing arrival uses one ordinary ParcelInfoRequest on drop, then
 freezes ParcelInfoReply's coordinates before the asynchronous region-map lookup.
 `app/portals/landmark.rs` resolves inventory landmark drops asynchronously through
 the ordinary landmark and map caches, including variable regions. A scene drop
-opens a Friends portal at the selected support; Shift at release makes it public.
-The shared overlay previews the selected access. Inventory items are never consumed;
+opens our portal at the selected support, with a shared overlay hint.
+Inventory items are never consumed;
 Ctrl insertion retains its existing behavior. Pending drops expire and cancel on
 region/session change, teleport or item replacement. `app/portals/demo.rs` drives
-actual world-drop input and authenticated in-memory peers for offline coverage.
+actual world-drop input and a walk through our portal for offline coverage.
 Successful landmark scene drops release inventory keyboard focus, including its
 short-lived list-focus restoration, while keeping inventory windows open.
 
@@ -3255,7 +3229,6 @@ Scripts use a shared editor (`ui/scripts.rs`, actions in `app/scripts.rs`) for i
 | `ui/surface_opacity.rs` | Opacity of what lies over the world (Preferences › Appearance › Skin): the focused, unfocused and Conversations window rules (`level`, simpler than the Legacy Viewer's), plus bars, menus, the chat over the world, name tags, the mini-map and the pie menu. `fade_after` fades a layer's surfaces by their palette colour, leaving text and pictures; nothing is walked at 1. Ignored in high contrast and when Disable glass is on |
 | `stream_title.rs`, `ui/stream_title.rs` | World › Stream title (FSFloaterStreamTitle, FSStreamTitleManager): the parcel radio's title now and the titles played before, a new one kept when it differs from the last, at most `audio.stream_title_history` (`stream_title.rs`, fed by `App::update_audio`); the window with the sliding title and its History button, Aurora's text-only look laid over the world and dragged anywhere, and the history window with its selection, copy, Clear and maximum (`ui/stream_title.rs`) |
 | `movement/crouch_toggle.rs` | Crouch as a toggle (FSCrouchToggle): the Down key's latch, let go by a jump or flying |
-| `movement/water_volume.rs`, `app/water_volumes.rs`, `demo_prim_water.rs` | Swimming in prim water (#2008): the settings, the water words and their whole-word match, the upright box of a volume and the water it gives an avatar (`movement/water_volume.rs`, pure); the 2 s sweep of nearby phantom prims through `Scene::water_candidates`, the name requests (only for the prims the avatar is in or within 4 m of, a few a sweep, asked again after 30 s for a rename), the floor probe (`Scene::water_floor`) and the volume around the avatar each frame (`app/water_volumes.rs`); the raised demo pool (`AURORA_DEMO_PRIM_WATER`); the volumes near our avatar also reach `scene/water_effects.rs` (`Scene::set_water_volumes`), whose bubbles, splashes and sprays then rise from a volume's top for every avatar in it (`water_volume::surface_at`; only while our own prim water and swimming are on, the volumes being found around our avatar), particles only, flat (the particle shader's swell is the region water's): ripples, wakes and contact foam stir the region water's wave field and stay off in a volume |
 | `world/chat_log.rs`, `world/chat_log/`, `world/transcripts.rs` | Conversation history on disk, like the Legacy Viewer (LLLogChat, LLIMModel::logToFile). `chat_log/format.rs`: text of a line (`[YYYY/MM/DD HH:MM]  Name: text`, SLT time, following lines preceded by a space, `:` of a name written `%3A`) and its reading back; `names.rs`: file of each conversation (`chat`, legacy name of the resident, `<group> (group)`, dated conference), forbidden characters, reserved names of Windows, date in the names; `store.rs`: folder of an account on a grid (`accounts/<uuid>/chat_logs/<grid>`), `aurora-chatlog` thread that appends the lines (file opened, written and closed again for each batch, each task carrying its full path) and reads back the end of a file (LOG_RECALL_SIZE); `transcript.rs`: whole file for the History window, in pages of 100 messages, without keeping it in memory (index of the pages, page-by-page search); `import.rs`: a Legacy Viewer's transcripts brought in one way (its folders on each system, InstantMessageLogPath, merge by time without what the Aurora file already has, one file at a time on the transcript thread, the Legacy Viewer's `conversation.log` with the instant messages); `conversations.rs`: the conversation log (LLConversationLog): its entries, the `conversation.log` file in the Legacy Viewer's format (read at login and written whole after a change, on the transcript thread; entries older than 120 days dropped), its merge, sort and filter; `chat_log.rs`: facade opened at login and closed at logout, settings. `transcripts.rs` links the conversations to the files: file name of a session, lines waiting for a name, history requested before the first write, history lines (`Origin::Log`, `Origin::ServerLog`) placed before the new ones, merge with the history of the group chat server, stable numbering of the lines for the view (`LineClock`) |
 | `world/chat_service/`, `world/chat_log/service/`, `world/direct_history.rs`, `world/direct_history/` | The Chat Service's direct (one-to-one) IM history, port of the LL viewer 26.5 (LLChatServiceHistory, LLChatServiceHistoryCore; the Legacy Viewer has no such service yet). `chat_log/service/`: the archive's CSV rows (`csv.rs`), a message captured or read back (`message.rs`), the merge with the live session without duplicates (`merge.rs`, replace_history). `chat_service/`: the sans-I/O manager (`manager.rs`: lifecycle, gates, residents, actions with tickets; `sync.rs`: the conversation list and the history pages; `delete.rs`: Delete Transcripts in steps), `storage.rs`: its files (`accounts/<uuid>/chat_service/<grid>`, beside `chat_logs`: one `chat_service_<resident uuid>.csv` archive per resident, `chat_service_index.csv`, `chat_service_state.xml`; `.tmp` then rename, durable state, torn tail truncated, corrupt archive set aside), `stitch.rs`: the read that stitches a resident's transcript and archive (200 rows for a conversation, 10 000 for the History window). `direct_history.rs`: the World's side: starts the manager at login, feeds it the region, the mute list and the names, runs its storage on the `aurora-chatlog` thread (`ChatLog::run_job`), sends its requests as `NetCommand::ChatServiceRequest`, places the stitched history in a private conversation (`Origin::Log`, never unread) and captures the live messages; setting `chat_service_history` |
 | `ui/notifications.rs`, `ui/notification_center.rs`, `ui/notification_center/presence.rs`, `ui/notification_center/aurora.rs`, `ui/friend_prompt.rs`, `world/notifications.rs`, `world/notification_history.rs`, `world/script_dialog_limit.rs` | Notifications: the list and its answers (`world/notifications.rs`, what leaves it recorded with its outcome; `world/script_dialog_limit.rs`: which older script dialog a new one of the same object replaces, the Legacy Viewer's ScriptDialogLimitations), the Legacy Viewer's toasts and bell next to the wolf and the shared cards (`ui/notifications.rs`), Aurora's center (`ui/notification_center.rs`: cards unrolling from the bell at the right end of the top bar and folding back into it (with the islands exactly under the system and bell islands, `NotifUi::column`), "To do" and "History" tabs, paused bell in do not disturb; `presence.rs`: the friends' online / offline toasts at the place chosen in Preferences › Chat, laid out in the room the bars leave (`ui::layout::bars_room`) above the nearby chat lines, waiting at the top right while the cards or the list are out), chosen by Preferences › Aurora › Notifications; the history kept per account (`notification_history.json`, 30 days or 500 entries, written on a worker thread, read with the tolerant reader); `ui/friend_prompt.rs`: a friendship offer as a card in the middle of the screen instead of its toast (#465, Preferences › Chat › Toasts, on), answered through the same list; `ui/region_message_prompt.rs`: a message to the whole region there too (#1404, same page, on), shown before the friendship offers; `aurora.rs`: the aurora's edge, halo and title of the new version's card in Aurora's center |
