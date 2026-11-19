@@ -376,8 +376,8 @@ are planned or in progress: they are not in the viewer yet.
   whole-pose actions. Save poses to a library, export them as BVH or import
   them as an animation, with Ctrl+Z / Ctrl+Y as you go. The pose is seen by
   you only ([details](Poser)).
-- **An IK workbench**: reusable pose projects that keep chosen bones on their
-  targets, with contacts that compatible viewers apply to nearby avatars
+- **An IK workbench**: pose your own skeleton bone by bone, with IK chains,
+  limb holds and animation layers, as a base for the animation creator
   ([details](IK-Edit)).
 - **Build tools that stay out of the way**: a compact editor you can arrange
   yourself, larger material previews for Blinn-Phong and PBR, a live preview
@@ -671,7 +671,7 @@ frame on your own PC.
   to the body/HUD.
 - **Posing** — a [poser](Poser) for yourself, your animesh and
   consenting nearby avatars, with a pose library, BVH export and animation
-  import; an [IK workbench](IK-Edit) with shared contact profiles.
+  import; an [IK workbench](IK-Edit) for local skeleton posing.
 - **World** — prims, sculpts, mesh with LOD, classic and PBR terrain, EEP environment,
   sky, water and day-cycle editors, experience environments, world sounds
   with occlusion, headphone HRTF and room reverb (experimental), parcel
@@ -1258,10 +1258,7 @@ its own task in its own git worktree:
 - [docs/BRANDING.md](Branding) — palette, logos, icons and UI rules
 - [docs/TESTING.md](Test-options) — test switches (demo scenarios,
   captures, diagnostics) and profiling
-- [docs/HAND_CONTACTS.md](Hand-contacts) — local motorcycle wrist
-  contact prototype and the creator's LSL script
-- [docs/IK_EDIT.md](IK-Edit) — frozen-pose skeleton editor, target-prim
-  offsets and general bone-contact authoring for LSL
+- [docs/IK_EDIT.md](IK-Edit) — frozen-pose skeleton editor
 
 Pull requests follow the [pull request template](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/.github/pull_request_template.md):
 a check lists what a description is missing, and maintainers review a PR
