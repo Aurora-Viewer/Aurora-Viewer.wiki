@@ -6,6 +6,7 @@
 - [Installing on Linux](Installing-on-Linux)
 - [Experimental VR scene viewing](VR)
 - [Experimental Windows VR](Windows-VR)
+- [NVIDIA DLSS (optional build feature)](DLSS)
 - [Installing on macOS](Installing-on-macOS)
 - [Updates](Updates)
 - [Asset imports](Asset-imports)
