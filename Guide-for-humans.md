@@ -391,7 +391,7 @@ see the news item in the viewer **before** merging, launch it with
      Windows permission prompts may open;
    - they clone the reference viewers' sources next to the repository
      ([AGENTS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/AGENTS.md), section 2): `secondlife-viewer\` (the Second Life
-     viewer at its latest release: protocol and rendering), `phoenix-firestorm\`
+     viewer at its Default release: protocol and rendering), `phoenix-firestorm\`
      and `alchemy-viewer\` (Firestorm's latest commit and Alchemy's newest
      release: features);
    - they download the Rust toolchain and all the crates;
