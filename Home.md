@@ -1425,8 +1425,9 @@ its own task in its own git worktree:
   captures, diagnostics) and profiling
 - [docs/IK_EDIT.md](IK-Edit) — frozen-pose skeleton editor
 
-Pull requests follow the [pull request template](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/.github/pull_request_template.md):
-a check lists what a description is missing, and maintainers review a PR
+Pull requests follow the [pull request template](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/.github/pull_request_template.md),
+whose How to test section gives the testers their steps. A check lists what
+a description is missing, and maintainers review a PR
 once its description and its CI are complete. An outside contributor's PR
 still incomplete 3 days later is closed, and can be reopened once it is
 complete. Each outside contributor has up to 10 pull requests in review at
