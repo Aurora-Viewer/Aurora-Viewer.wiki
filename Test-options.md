@@ -14144,7 +14144,12 @@ separate searches enabled and disabled; that preference controls only the text.
   `toggle=<s>` (opens and closes the window every `s` seconds, to compare
   closed and open in one run; each change is logged as
   `demo inventory window open=…`), `churn=<ms>` (one item changes every
-  `ms` milliseconds, like the server's inventory updates), `replace`
+  `ms` milliseconds, like the server's inventory updates), `wear=<ms>`
+  (links an object into the Current Outfit, then unlinks it, each every
+  `ms` milliseconds, as the replies of a wear and a detach are applied;
+  each logs `demo inventory worn: … ms` or `taken off: … ms`: with
+  `big:300000` they must stay under about 10 ms, against 260 to 400 ms
+  when every folder was sorted again at each reply; with `AURORA_DEMO_PERF=full` the Performance window stays open, its frame time graph flat while the Inventory window is closed), `replace`
   (opens Replace links on the first object, which a link of every fifty
   items points to: with `big:300000`, about 120,000 objects to choose
   from; the frame rate must stay that of the window closed) and `fetch`
@@ -17972,6 +17977,11 @@ parts, against the scene without weather. `--scenes` picks some,
   (`sync`, `lists`, `poses`, `r_finish`) wait there for their threads by
   construction; those that wait by nature (`render`, `limiter`,
   `r_acquire`, `r_present`) are not listed there.
+- `slow step: <name> took <ms> ms` (its own line, not in the summary): a
+  call of the `u_inventory` lap (the inventory, Appearance, shape,
+  wearable and AO windows) or a network event (`world event …` for the
+  world's part, `app event …` for the viewer's) that took 20 ms or more
+  in one frame, named, so that a stall in `max:` points to its call.
 - `thread=on|off`, then where the two threads meet:
   - `packet` (main thread, in `render`): the closing of the frame — the
     modified ranges of the scene tables in the frame's write journal, a
@@ -18045,7 +18055,13 @@ parts, against the scene without weather. `--scenes` picks some,
     frame, and `ui_vertices_max`, the largest number of vertices of a frame
     of the second: a peak of `r_tessellate` without a peak of vertices is
     not extra work;
-  - the GPU time per element (`g_*`). The marks placed inside a pass do not
+  - the GPU time per element (`g_*`). On a Mac, Apple GPUs time only the
+    boundaries of a pass: the elements are timed pass by pass (a mark
+    between passes is the end of the pass before it, with the
+    `Aurora-Viewer/wgpu` fork's Metal backend), and those inside a pass go
+    whole to one element: the terrain and sky of the scene pass to
+    `g_objects`, its water surface, glow and wet ground to
+    `g_transparent`. The marks placed inside a pass do not
     wait for the end of the work of the draws that precede them: when the
     transparent faces are heavy, part of their lighting is counted in
     `g_post` (measured in demo: a share that changes from one second to the
