@@ -87,8 +87,8 @@ behaviour of the Legacy Viewer — same protocol, same rules, same defaults —
 while rethinking the user interface.
 
 > **Status:** early development (0.x). Usable for exploring, chatting and
-> testing. Some implemented features still await live-grid validation — see
-> [TASKS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md).
+> testing. Some implemented features still await live-grid validation — they sit
+> in the Grid check column of the team's plan (the AV project on It's a Plan).
 
 ## Why Aurora
 
@@ -751,8 +751,8 @@ frame on your own PC.
 
 Voice calls, photo uploads, environment saving and several group / region
 operations are implemented and tested in the offline demo, but still need
-end-to-end validation on the main grid. [TASKS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md) distinguishes
-completed work from features awaiting that validation.
+end-to-end validation on the main grid. The team's plan (the AV project on It's a Plan)
+distinguishes completed work from features awaiting that validation.
 
 
 ## Roadmap
@@ -774,8 +774,9 @@ Voice is WebRTC only; Vivox is not supported.
 - Immersive sound out of its experimental stage.
 - VR beyond viewing: controllers, menus and moving around in the headset.
 
-The detailed list of what is done, in progress and to do is in
-[TASKS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md).
+The detailed list of what is done, in progress and to do is the team's plan,
+the AV project on It's a Plan; tasks archived at releases before it are in
+[docs/TASKS_ARCHIVE.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/TASKS_ARCHIVE.md).
 
 ## Using Aurora
 
@@ -1426,8 +1427,9 @@ its own task in its own git worktree:
 - [AGENTS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/AGENTS.md) — rules for AI agents (testing, safety, PRs, reviews)
 - [HUMANS.md](Guide-for-humans) — how the repository works for humans
 - [ARCHITECTURE.md](Architecture) — scope, crates and file layout
-- [TASKS.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md) — what is in progress and to do; finished work is in
-  [docs/TASKS_ARCHIVE.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/TASKS_ARCHIVE.md)
+- [docs/TASKS_ARCHIVE.md](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/TASKS_ARCHIVE.md) — tasks archived at
+  releases before 2026-12-18; everything else, open or finished, is in the
+  AV plan (AGENTS.md section 6)
 - [docs/BRANDING.md](Branding) — palette, logos, icons and UI rules
 - [docs/TESTING.md](Test-options) — test switches (demo scenarios,
   captures, diagnostics) and profiling

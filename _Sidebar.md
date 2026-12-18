@@ -31,5 +31,4 @@
 
 **In the repository**
 
-- [Task tracking](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/TASKS.md)
 - [Rules for AI agents](https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/AGENTS.md)
